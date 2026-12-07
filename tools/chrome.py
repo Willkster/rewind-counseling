@@ -111,3 +111,107 @@ FOOTER = f'''<footer class="site-footer">
     </div>
   </div>
 </footer>'''
+
+
+# ---------------------------------------------------------------------------
+# Structured data. Invisible to visitors, read by Google, Bing, Apple Maps and
+# AI assistants. Every value here is already published on the site; nothing is
+# asserted that a page does not also say in plain text.
+#
+# Deliberately left out, per the project rules: FAQ schema (Google dropped the
+# rich result in May 2026), review and aggregateRating (self-serving ratings
+# are ignored), prices and insurance (they change, and a stale price in schema
+# is worse than no price).
+# ---------------------------------------------------------------------------
+
+SITE = "https://www.rewindcounseling.com"
+
+_SERVICES_LD = ",\n".join(
+    '    {"@type":"MedicalTherapy","name":"%s","url":"%s/%s"}'
+    % (l.replace("&ntilde;", "\\u00f1"), SITE, h) for h, l in SERVICES)
+
+BUSINESS_LD = '''<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["MedicalBusiness", "LocalBusiness"],
+  "@id": "%(site)s/#practice",
+  "name": "REWind Counseling",
+  "description": "Behavioral health practice in Kailua, Oahu. Individual, couples and family therapy, EMDR, ILF neurofeedback and two-day intensives, in person or by telehealth across Hawaii. Sessions available in English or Spanish.",
+  "url": "%(site)s/",
+  "logo": "%(site)s/assets/img/logo.png",
+  "image": "%(site)s/assets/img/logo.png",
+  "telephone": "+1-808-500-6364",
+  "email": "admin@rewindcounseling.com",
+  "medicalSpecialty": "Psychiatric",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "407 Uluniu St, Ste 100",
+    "addressLocality": "Kailua",
+    "addressRegion": "HI",
+    "postalCode": "96734",
+    "addressCountry": "US"
+  },
+  "areaServed": {"@type": "State", "name": "Hawaii"},
+  "availableLanguage": ["en", "es"],
+  "openingHoursSpecification": [
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"07:00","closes":"19:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"07:00","closes":"17:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:00"}
+  ],
+  "availableService": [
+%(services)s
+  ],
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "%(book)s",
+      "actionPlatform": ["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"]
+    },
+    "result": {"@type": "Reservation", "name": "Therapy appointment"}
+  }
+}
+</script>''' % {"site": SITE, "services": _SERVICES_LD, "book": BOOK.replace("&amp;", "&")}
+
+
+# One Person per clinician, for the Meet the team page only. Name, credential
+# letters, job title and focus areas all come straight off that page.
+TEAM = [
+    ("rachel-whipple",      "Rachel Whipple",      "LCSW, RPT-S", "Director and Therapist", "rachel.jpg",
+     ["Trauma", "EMDR", "Play therapy", "Gottman Method"]),
+    ("chris-flores",        "Chris Flores",        "LCSW, MSW",   "Therapist", "chris.jpg",
+     ["Trauma-focused care", "Cognitive Behavioral Therapy", "Solution-focused therapy", "Crisis intervention", "Veterans"]),
+    ("tara-flores",         "Tara Flores",         "LCSW",        "Therapist", "tara.jpg",
+     ["Anxiety and stress", "Cognitive Behavioral Therapy", "Mindfulness", "Caregivers", "Athletes"]),
+    ("janina-martin",       "Janina Martin",       "LCSW",        "Therapist", "janina.jpg",
+     ["ILF Neurofeedback", "Depression and grief", "Anxiety and stress"]),
+    ("chiyo-churchill",     "Chiyo Churchill",     "LMFT",        "Therapist", "chiyo.jpg",
+     ["Complex trauma", "Intrafamilial sexual abuse", "EMDR", "Neurofeedback"]),
+    ("jessica-del-rosario", "Jessica Del Rosario", "LAMFT",       "Therapist", "jessica.jpg",
+     ["Couples", "Families", "Emotionally Focused Therapy", "Gottman Method", "Military families", "Terapia en espa\\u00f1ol"]),
+]
+
+def _person(anchor, name, cred, role, img, knows):
+    return ('    {\n'
+            '      "@type": "Person",\n'
+            '      "@id": "%s/meet-the-team.html#%s",\n'
+            '      "name": "%s",\n'
+            '      "honorificSuffix": "%s",\n'
+            '      "jobTitle": "%s",\n'
+            '      "image": "%s/assets/img/%s",\n'
+            '      "url": "%s/meet-the-team.html#%s",\n'
+            '      "worksFor": {"@id": "%s/#practice"},\n'
+            '      "knowsAbout": [%s]\n'
+            '    }' % (SITE, anchor, name, cred, role, SITE, img, SITE, anchor, SITE,
+                       ", ".join('"%s"' % k for k in knows)))
+
+TEAM_LD = ('<script type="application/ld+json">\n'
+           '{\n'
+           '  "@context": "https://schema.org",\n'
+           '  "@type": "ItemList",\n'
+           '  "name": "Clinicians at REWind Counseling",\n'
+           '  "itemListElement": [\n'
+           + ",\n".join(_person(*t) for t in TEAM) + '\n'
+           '  ]\n'
+           '}\n'
+           '</script>')
