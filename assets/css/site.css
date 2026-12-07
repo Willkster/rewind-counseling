@@ -651,3 +651,48 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 
 /* language note on a team card */
 .member .lang { color: var(--teal-deep); font-weight: 550; }
+
+/* the hero emphasis moved from the headline to the lede when the headline
+   became a single word */
+.hero .lede em { font-style: italic; color: var(--teal-deep); font-weight: 500; }
+
+/* ---------- services dropdown ---------- */
+.has-sub { position: relative; display: inline-flex; align-items: center; }
+.has-sub > a::after {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-left: .5em;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px); opacity: .5;
+}
+.nav-sub {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(6px);
+  min-width: 230px; padding: 10px; display: flex; flex-direction: column; gap: 2px;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .22s var(--ease), transform .22s var(--ease), visibility .22s var(--ease);
+  z-index: 70;
+}
+.has-sub:hover .nav-sub,
+.has-sub:focus-within .nav-sub {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.nav-sub a {
+  padding: 9px 12px; border-radius: 8px; font-size: .9rem; font-weight: 500;
+  white-space: nowrap; color: var(--navy); text-decoration: none;
+}
+.nav-sub a::after { display: none; }
+.nav-sub a:hover { background: rgba(52,140,145,.09); color: var(--teal-deep); }
+.nav-sub a[aria-current="page"] { color: var(--teal-deep); font-weight: 600; }
+
+/* a hover gap would close the menu as the pointer travels to it */
+.has-sub::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 10px; }
+
+@media (max-width: 900px) {
+  .mobile-sub { display: flex; flex-direction: column; padding-left: 14px; }
+  .mobile-sub a { font-size: .97rem !important; color: var(--muted) !important; }
+  .mobile-sub a::after { opacity: .35; }
+}
+
+/* service cards use h2 for document structure, but should read as card titles */
+.card h2 { font-size: 1.22rem; letter-spacing: -.01em; margin-bottom: .45em; }
