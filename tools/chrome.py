@@ -11,6 +11,7 @@ SERVICES = [
     ("couples-counseling.html",       "Couples Counseling"),
     ("family-counseling.html",        "Family Counseling"),
     ("spanish-speaking-therapy.html", "Terapia en Espa&ntilde;ol"),
+    ("emdr-therapy.html",             "EMDR Therapy"),
     ("neurofeedback.html",            "ILF Neurofeedback"),
     ("intensives.html",               "Intensives"),
 ]
