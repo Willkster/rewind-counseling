@@ -217,3 +217,29 @@ TEAM_LD = ('<script type="application/ld+json">\n'
            '  ]\n'
            '}\n'
            '</script>')
+
+
+# ---------------------------------------------------------------------------
+# Google Ads tag. Conversion ID supplied by Rachel 2026-12-20 for the Google
+# Ads account she is setting up. Loads async, so it cannot block rendering or
+# break the no-JS fallback.
+#
+# The base tag only. Google's email also supplied a "Page views" conversion
+# event (label 8kGTCPO6ndEdEPLQ97tF) that fires on every page load, which would
+# count every pageview as a conversion and leave Smart Bidding optimising for
+# nothing useful. Booking happens on clientsecure.me, a different origin we
+# cannot see into, so the meaningful conversion is the outbound click on a
+# booking button or a phone number. Not wired up yet, pending a decision.
+# ---------------------------------------------------------------------------
+
+ADS_ID = "AW-18647738482"
+
+GTAG = '''<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=%(id)s"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '%(id)s');
+</script>
+<!-- end Google tag -->''' % {"id": ADS_ID}

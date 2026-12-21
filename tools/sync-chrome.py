@@ -18,6 +18,10 @@ for f in sorted(glob.glob('*.html')):
         blocks.append(chrome.TEAM_LD)
     new = new.replace('</head>', "\n".join(blocks) + '\n</head>', 1)
 
+    # Google Ads tag, same strip-then-reinsert so re-running stays a no-op
+    new = re.sub(r'\n?<!-- Google tag \(gtag\.js\) -->.*?<!-- end Google tag -->', '', new, flags=re.S)
+    new = new.replace('</head>', chrome.GTAG + '\n</head>', 1)
+
     if new != s:
         open(f, 'w').write(new)
         changed += 1
