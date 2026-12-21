@@ -145,9 +145,13 @@ a  { color: var(--teal-deep); }
 .brand { display: flex; align-items: center; flex: none; }
 .brand img { width: auto; height: 82px; transition: height .35s var(--ease); }
 .nav { display: flex; align-items: center; gap: 30px; }
+/* five top-level items, so keep labels on one line and tighten the gap
+   on the narrowest desktop widths before the hamburger takes over */
+@media (min-width: 901px) and (max-width: 1060px) { .nav { gap: 20px; } }
 .nav a {
   font-size: .93rem; font-weight: 550; color: var(--navy);
   text-decoration: none; position: relative; padding-block: 6px;
+  white-space: nowrap;
 }
 .nav a::after {
   content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;

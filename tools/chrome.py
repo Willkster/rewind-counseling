@@ -16,7 +16,8 @@ SERVICES = [
     ("neurofeedback.html",            "ILF Neurofeedback"),
     ("intensives.html",               "Intensives"),
 ]
-NAV = [("services.html","Services"),("meet-the-team.html","Meet the team"),
+NAV = [("services.html","Services"),("insurance.html","Insurance"),
+       ("meet-the-team.html","Meet the team"),
        ("about.html","About"),("contact.html","Contact")]
 
 def _links(current, indent, mobile=False):
