@@ -14,7 +14,7 @@
   --muted: #5C6B7A;
   --line: #E2DDD4;
 
-  --serif: "SaneGlyphs", "Fraunces", Georgia, "Times New Roman", serif;
+  --serif: "SaneJ", "Fraunces", Georgia, "Times New Roman", serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --wrap: 1180px;
@@ -43,24 +43,23 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 
-/* Two Fraunces glyphs read as broken at heading size and get borrowed from
-   another serif. U+004A, the capital J, has a deep hooked descender that looks
-   wrong in a name. U+0066, the lowercase f, has a stubby flat flag with almost
-   no hook, so it reads as a clipped glyph and crowds whatever precedes it,
-   which is most obvious in a word like "If".
+/* Fraunces draws a capital J with a deep hooked descender that reads as odd in
+   a name. WONK and stylistic sets ss01-ss04 all produce the same glyph, so the
+   only fix is to borrow a J from another serif. unicode-range limits this to
+   U+004A, so every other character stays Fraunces. If none of these fonts are
+   installed the rule is skipped and Fraunces' own J is used, same as before.
 
-   Neither is fixable from the font itself. Checked against the file Google
-   actually serves: only opsz and wght are present, so the WONK and SOFT values
-   set below are ignored, and requesting WONK explicitly changes the g and y
-   descenders but not the f.
-
-   unicode-range limits the swap to those two characters, so everything else
-   stays Fraunces. If none of these fonts are installed the rule is skipped and
-   Fraunces' own glyphs are used, same as before. */
+   The lowercase f has the same problem: a stubby flat flag with almost no hook,
+   which crowds whatever precedes it. Borrowing it was tried and the result
+   still read badly, so it was reverted rather than left half working across 45
+   headings. Headings are worded to avoid a prominent f instead. The font itself
+   cannot fix it: the file Google serves carries only opsz and wght, the SOFT
+   and WONK values set below are ignored, and requesting WONK explicitly changes
+   the g and y descenders but not the f, at any optical size from 9 to 144. */
 @font-face {
-  font-family: "SaneGlyphs";
+  font-family: "SaneJ";
   src: local("Georgia"), local("Times New Roman"), local("Noto Serif"), local("Liberation Serif");
-  unicode-range: U+004A, U+0066;
+  unicode-range: U+004A;
 }
 
 h1, h2, h3 {
