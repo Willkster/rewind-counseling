@@ -233,6 +233,9 @@ TEAM_LD = ('<script type="application/ld+json">\n'
 # ---------------------------------------------------------------------------
 
 ADS_ID = "AW-18647738482"
+# Conversion label from the same Google Ads email. Used in assets/js/site.js,
+# which fires it on clicks to the booking portal, a phone number or the inbox.
+ADS_CONVERSION = "AW-18647738482/8kGTCPO6ndEdEPLQ97tF"
 
 GTAG = '''<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=%(id)s"></script>

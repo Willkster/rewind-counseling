@@ -112,4 +112,34 @@
       band.addEventListener('pointerleave', function () { layer.classList.remove('on'); }, { passive: true });
     });
   }
+
+  /* ---- Google Ads conversions ----
+     Booking happens on clientsecure.me, a different origin we cannot see into,
+     so a completed booking is not observable. The outbound click is the closest
+     honest proxy: someone went to book, called, or wrote to us.
+
+     One listener, delegated, never blocks or delays the navigation. If the tag
+     is missing or blocked this does nothing at all. */
+  var ADS = 'AW-18647738482/8kGTCPO6ndEdEPLQ97tF';
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || typeof t.closest !== 'function') return;
+    var a = t.closest('a[href]');
+    if (!a) return;
+
+    var href = a.getAttribute('href') || '';
+    var kind =
+      href.indexOf('clientsecure.me') > -1 ? 'book_click' :
+      href.indexOf('tel:') === 0        ? 'call_click' :
+      href.indexOf('mailto:') === 0     ? 'email_click' : null;
+    if (!kind) return;
+
+    if (typeof window.gtag !== 'function') return;
+
+    /* the conversion Rachel's account is set up for */
+    window.gtag('event', 'conversion', { send_to: ADS });
+    /* and a named event, so the three can be told apart later */
+    window.gtag('event', kind, { link_url: href });
+  }, { passive: true });
 })();
