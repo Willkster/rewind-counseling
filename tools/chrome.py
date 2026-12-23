@@ -12,6 +12,7 @@ SERVICES = [
     ("family-counseling.html",        "Family Counseling"),
     ("spanish-speaking-therapy.html", "Terapia en Espa&ntilde;ol"),
     ("military-families.html",       "Military Families"),
+    ("christian-counseling.html",     "Christian Counseling"),
     ("emdr-therapy.html",             "EMDR Therapy"),
     ("neurofeedback.html",            "ILF Neurofeedback"),
     ("intensives.html",               "Intensives"),
@@ -94,7 +95,7 @@ FOOTER = f'''<footer class="site-footer">
           <li><span>Mon to Thu</span><span>7am to 7pm</span></li>
           <li><span>Friday</span><span>7am to 5pm</span></li>
           <li><span>Saturday</span><span>9am to 12pm</span></li>
-          <li><span>Sunday</span><span>Closed</span></li>
+          <li><span>Sunday</span><span>7am to 2pm</span></li>
         </ul>
       </div>
       <div>
@@ -158,7 +159,8 @@ BUSINESS_LD = '''<script type="application/ld+json">
   "openingHoursSpecification": [
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"07:00","closes":"19:00"},
     {"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"07:00","closes":"17:00"},
-    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:00"}
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"07:00","closes":"14:00"}
   ],
   "availableService": [
 %(services)s
@@ -190,7 +192,7 @@ TEAM = [
     ("chiyo-churchill",     "Chiyo Churchill",     "LMFT",        "Therapist", "chiyo.jpg",
      ["Complex trauma", "Intrafamilial sexual abuse", "EMDR", "Neurofeedback"]),
     ("jessica-del-rosario", "Jessica Del Rosario", "LAMFT",       "Therapist", "jessica.jpg",
-     ["Couples", "Families", "Emotionally Focused Therapy", "Gottman Method", "Military families", "Terapia en espa\\u00f1ol"]),
+     ["Couples", "Families", "Gottman Method", "Military families", "Terapia en espa\\u00f1ol"]),
 ]
 
 def _person(anchor, name, cred, role, img, knows):
